@@ -1,0 +1,36 @@
+# Submission — Erdős Problem #412 (PARTIAL, finite)
+
+**Author:** David Balsa <davidbp87@gmail.com>
+**Publication consent:** yes.
+
+**Disclosure:** This work was prepared with AI assistance
+(Muse (Meta) Spark 1.3) under David Balsa's authorisation. David did
+not personally check the mathematics. It is not peer reviewed. It is a
+finite partial result only: it does not solve Erdős Problem #412
+(whether all σ-orbits meet; open, no prize recorded) and claims no
+prize.
+
+## Claim
+
+σ-orbit tree census at cutoff 10^100 extended from starts ≤ 1000
+(Cohen–te Riele: 64 trees) to starts ≤ 5000: exactly 153 starts fail
+to merge into an earlier orbit before exceeding 10^100. The
+representatives begin 2, 5, 16, 19, 27, …, 990, 1029 (reproducing
+OEIS A257348's 65 nontrivial terms exactly) and continue
+1038, 1078, 1153, …, 4964, 4989 (88 new representatives; full list in
+the package). The 153 orbits are pairwise disjoint up to 10^100, and
+every other start ≤ 5000 merges into one of them by 10^100.
+
+## Evidence
+
+Package: README.md (statement, method, caveats, novelty search dated
+2026-12-24), census412.py (441 s; SymPy factorisation, memoised σ),
+reps412_5000_100.json, verify412.py (stdlib checks incl. OEIS prefix
+reproduction and negative control), logs/ with the full census log
+(checkpoints 21 trees at ≤200 and 64 at ≤1000 reproduce
+Cohen–te Riele).
+
+Caveat: distinctness is only up to the 10^100 cutoff; later merging is
+not excluded.
+
+Signed: David Balsa <davidbp87@gmail.com>
