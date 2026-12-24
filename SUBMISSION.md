@@ -1,6 +1,7 @@
 # Submission — Erdős Problem #412 (PARTIAL, finite)
 
 **Author:** David Balsa <davidbp87@gmail.com>
+**Repository:** https://github.com/davidbp87-droid/erdos-412-sigma-orbit-census
 **Publication consent:** yes.
 
 **Disclosure:** This work was prepared with AI assistance
