@@ -1,5 +1,13 @@
 # Erdős Problem #412 — σ-orbit tree census to starts ≤ 5000, cutoff 10^100
 
+**Correction (2026-12-25):** the OEIS A257348 b-file already lists
+terms to 141441, so the representatives to 5000 below are **not new
+terms** and do not extend OEIS. This package is an independent
+recomputation / exposition of the census at cutoff 10^100. The
+hard-coded output path in `census412.py` (which stopped a fresh run
+at start 200 outside the original workspace) has been fixed to write
+in the current directory.
+
 **Outcome class:** finite partial result. The problem remains open.
 **Prize:** none recorded (checked 2026-12-24).
 
@@ -11,8 +19,10 @@ eventually meet? (erdosproblems.com/412, open; van Wijngaarden's
 conjecture via Erdős.) Cohen and te Riele (1996) found 21 distinct
 orbit trees for starts ≤ 200, distinct through first terms exceeding
 10^200, and 64 trees for starts ≤ 1000 with cutoff 10^100. OEIS
-A257348 lists conjectural family minima through 1029 (66 terms
-including 1). The July 2026 Erdős Problem a Day working report
+A257348 lists conjectural family minima through 1029 on its list page
+(66 terms including 1), and its b-file already runs to 141441
+(correction, 2026-12-25), well beyond the starts ≤ 5000 recomputed
+here. The July 2026 Erdős Problem a Day working report
 extended the 2-versus-5 orbit separation to 10^342 but not the
 broader tree census.
 
@@ -24,7 +34,9 @@ seen from a smaller start. Exactly **153** starts fail to merge before
 the cutoff; they are listed in `reps412_5000_100.json` and in
 `logs/run412_5000.log`. The first 65 reproduce OEIS A257348 exactly
 (2, 5, 16, …, 990, 1029); the remaining 88 representatives,
-1038, 1078, 1153, …, 4964, 4989, extend the table. Checkpoints:
+1038, 1078, 1153, …, 4964, 4989, are likewise already in the OEIS
+A257348 b-file (which runs to 141441) and are **not** new terms: this
+is an independent recomputation, not an extension of the table. Checkpoints:
 starts ≤ 200 → 21 trees (Cohen–te Riele), ≤ 1000 → 64 trees
 (Cohen–te Riele cutoff count), ≤ 2000 → 91, ≤ 5000 → 153.
 
@@ -58,17 +70,18 @@ itself reproduces both Cohen–te Riele counts (21 at ≤200, 64 at
 - Factorisation of orbit values up to 10^100 rests on SymPy
   `factorint` correctness (deterministic Miller–Rabin/Pollard Rho/ECM
   implementation); σ values are exact given factorisations.
-- Novelty subject to the dated search below; OEIS A257348 may have a
-  b-file beyond the terms displayed on its list page (checked
-  2026-12-24: list page ends at 1029).
+- No novelty is claimed for the terms: the OEIS A257348 b-file
+  already runs to 141441 (correction, 2026-12-25); the original
+  search checked only the list page, which ends at 1029.
 
 ## Novelty search (2026-12-24)
 
 Searched Erdős Problem a Day (July 2026 working report; December 2026
 submissions concern density-one prime collisions, not tree census),
 erdosproblems.com/412, OEIS A257348 (list page, 66 terms to 1029),
-and Zenodo/DataCite by problem number. No σ-orbit tree census for
-starts beyond 1000 at cutoff 10^100 was found.
+and Zenodo/DataCite by problem number. That search missed the OEIS
+b-file: A257348 already lists terms to 141441, so the census to
+starts ≤ 5000 is not new (correction, 2026-12-25).
 
 ## Reproduce
 
