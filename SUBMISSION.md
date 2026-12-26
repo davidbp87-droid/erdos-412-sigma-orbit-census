@@ -27,9 +27,11 @@ every other start ≤ 5000 merges into one of them by 10^100.
 ## Evidence
 
 Package: README.md (statement, method, caveats, novelty search dated
-2026-12-24), census412.py (441 s; SymPy factorisation, memoised σ),
-reps412_5000_100.json, verify412.py (stdlib checks incl. OEIS prefix
-reproduction and negative control), logs/ with the full census log
+2026-12-24), census412.py (stdlib-only fast rerun with checkpoints;
+reproduced the original SymPy census exactly), cert412_5000_100.json.gz
+(26,360 factorisations), reps412_5000_100.json, verify412.py (stdlib
+certificate replay of the full census in ~20 s, OEIS prefix
+reproduction, negative controls), logs/ with census logs
 (checkpoints 21 trees at ≤200 and 64 at ≤1000 reproduce
 Cohen–te Riele).
 

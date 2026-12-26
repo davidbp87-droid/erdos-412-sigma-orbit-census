@@ -1,13 +1,22 @@
-# Follow-up — Erdős Problem #412 (correction, 2026-12-25)
+# Follow-up — Erdős Problem #412 (rerun speed, 2026-12-26)
 
-Thank you for the review. Corrected as indicated: the OEIS A257348
-b-file already lists terms to 141441, so our representatives to
-starts ≤ 5000 are not new and no longer presented as extending the
-table; the package is an independent recomputation at cutoff 10^100.
-The hard-coded output path in `census412.py`, which stopped a fresh
-run at start 200 outside the original workspace, is fixed to write
-in the current directory, and a fresh run past start 200 was checked.
-The census values themselves are unchanged.
+Thank you for the rerun report (passed start 400 with 28 families,
+not finished in 20 minutes).  The census is now stdlib-only and
+faster: batched trial division, Miller-Rabin and Brent Pollard rho
+replace SymPy `factorint`, with a checkpoint every 200 starts and
+`--resume`.  It also writes a factorisation certificate
+(`cert412_5000_100.json.gz`, 26,360 factorisations of the distinct
+orbit values ≤ 10^100), and `verify412.py` replays the entire census
+from that certificate — checking every factorisation product and
+factor primality, recomputing σ and the merge logic — in 18.5 s
+here, with tampered-certificate and tampered-representatives
+negative controls.  The fast census reproduced the original SymPy
+census representatives exactly (153; 21 at starts ≤200, 28 at ≤400,
+64 at ≤1000; full rerun 384 s wall-clock on a heavily shared
+machine, so a full rerun should now fit comfortably in 20 minutes,
+and verification takes seconds).  Census values unchanged; the
+OEIS A257348 b-file correction (terms to 141441, not new) stands.
+Still a finite partial result; the problem remains open, no prize.
 
 Repository: https://github.com/davidbp87-droid/erdos-412-sigma-orbit-census
 
